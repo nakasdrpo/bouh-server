@@ -168,7 +168,7 @@ send.addEventListener('click',async()=>{
 }
 
 // ---------- السيرفر ----------
-const server = http.createServer(async (req, res) => {
+async function handler(req, res) {
   const url = new URL(req.url, 'http://x');
   const path = url.pathname.replace(/\/+$/, '') || '/';
   const m = req.method;
@@ -287,6 +287,9 @@ const server = http.createServer(async (req, res) => {
   } catch (e) {
     json(res, 500, { error: 'حصل خطأ', detail: String(e.message || e) });
   }
-});
+}
 
-server.listen(PORT, () => console.log('بوح شغال على ' + PORT));
+module.exports = handler;
+if (require.main === module) {
+  http.createServer(handler).listen(PORT, () => console.log('بوح شغال على ' + PORT));
+}
