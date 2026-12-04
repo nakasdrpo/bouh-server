@@ -1,0 +1,9 @@
+{
+  "name": "bouh-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bouh — anonymous message links (single file, no dependencies)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}
